@@ -91,17 +91,13 @@ public class LanguageRepository {
     return Optional.empty();
 }
 
-public Language save(Language language) throws SQLException {
+public Language save(Language language, Connection connection) throws SQLException {
 
     String sql = "INSERT INTO languages (name, code, is_active) VALUES (?, ?, ?)";
 
-    try (
-        Connection connection = connectionService.getConnection();
-        PreparedStatement statement = connection.prepareStatement(
-                sql,
-                java.sql.Statement.RETURN_GENERATED_KEYS
-        )
-    ) {
+    try (PreparedStatement statement = connection.prepareStatement(
+            sql,
+            java.sql.Statement.RETURN_GENERATED_KEYS)) {
 
         statement.setString(1, language.getName());
         statement.setString(2, language.getCode());
@@ -113,6 +109,8 @@ public Language save(Language language) throws SQLException {
 
             if (generatedKeys.next()) {
                 language.setId(generatedKeys.getInt(1));
+            } else {
+                throw new SQLException("Creating language failed, no ID obtained.");
             }
         }
     }
