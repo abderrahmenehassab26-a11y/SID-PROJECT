@@ -33,6 +33,22 @@ const mainNavItems = [
     ),
   },
   {
+    to: '/ai-test',
+    label: 'Test Level by AI',
+    icon: (
+      <svg viewBox="0 0 24 24" className="nav-svg-icon" aria-hidden="true">
+        <path
+          d="M12 2l2.1 5.6L20 9.7l-5.9 2.1L12 17.5l-2.1-5.7L4 9.7l5.9-2.1L12 2z"
+          fill="#a78bfa"
+        />
+        <path
+          d="M19 16l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5z"
+          fill="#f59e0b"
+        />
+      </svg>
+    ),
+  },
+  {
     to: '/courses',
     label: 'Courses',
     icon: (
